@@ -1,0 +1,9 @@
+family,model,metric,first_protocol,second_protocol,first_score,second_score,gap_pp
+regular,logistic_regression,accuracy,random_row,group_separated,0.8327186761229314,0.7945778622601487,3.8140813862782674
+regular,logistic_regression,balanced_accuracy,random_row,group_separated,0.8330591550948532,0.7947233596494749,3.833579544537824
+regular,knn,accuracy,random_row,group_separated,0.8776359338061466,0.7757098361117957,10.19260976943509
+regular,knn,balanced_accuracy,random_row,group_separated,0.8781129716073012,0.7756782345551966,10.243473705210459
+matched,logistic_regression,accuracy,overlap,clean,0.8238789202454587,0.7932220153630187,3.065690488244004
+matched,logistic_regression,balanced_accuracy,overlap,clean,0.8241458007243256,0.7927061591993085,3.143964152501708
+matched,knn,accuracy,overlap,clean,0.8573872192501992,0.7796474973448032,7.773972190539598
+matched,knn,balanced_accuracy,overlap,clean,0.8573778362087104,0.7785288843197562,7.884895188895428

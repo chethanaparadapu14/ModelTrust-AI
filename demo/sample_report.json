@@ -1,0 +1,1939 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "Synthetic demonstration",
+  "finding_counts": {
+    "total": 39,
+    "information": 9,
+    "review": 29,
+    "warning": 1
+  },
+  "recommendation": {
+    "objective": "unseen_groups",
+    "recommended_protocol": "group_separated",
+    "provenance_confirmed": true,
+    "available_evidence": [
+      "dataset_profile",
+      "duplicate_analysis",
+      "class_distribution",
+      "regular_experiment",
+      "split_sensitivity",
+      "regular_ranking",
+      "matched_experiment",
+      "matched_ranking",
+      "conditional_uncertainty"
+    ],
+    "missing_evidence": [],
+    "findings": [
+      {
+        "rule_id": "PROTOCOL_001",
+        "category": "evaluation_protocol",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "objective",
+            "value": "unseen_groups"
+          },
+          {
+            "name": "recommended_protocol",
+            "value": "group_separated"
+          }
+        ],
+        "interpretation": "The deployment objective requires generalization to previously unseen groups.",
+        "recommended_action": "Prioritize group-separated evaluation. Retain random-row evaluation as a diagnostic comparison."
+      },
+      {
+        "rule_id": "DATASET_001",
+        "category": "dataset",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "samples",
+            "value": 360
+          },
+          {
+            "name": "features",
+            "value": 6
+          },
+          {
+            "name": "classes",
+            "value": 2
+          },
+          {
+            "name": "groups",
+            "value": 60
+          },
+          {
+            "name": "singleton_groups",
+            "value": 0
+          },
+          {
+            "name": "feature_to_sample_ratio",
+            "value": 0.016666666666666666
+          }
+        ],
+        "interpretation": "Dataset dimensions and group structure describe the available evaluation population.",
+        "recommended_action": "Review whether the groups represent the intended independent deployment units."
+      },
+      {
+        "rule_id": "DISTRIBUTION_001",
+        "category": "class_distribution",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "imbalance_ratio",
+            "value": 1.0
+          },
+          {
+            "name": "majority_baseline_accuracy",
+            "value": 0.5
+          },
+          {
+            "name": "majority_baseline_balanced_accuracy",
+            "value": 0.5
+          },
+          {
+            "name": "class_sample_counts",
+            "value": "0: 180 | 1: 180"
+          }
+        ],
+        "interpretation": "Accuracy should be interpreted alongside class distribution and baseline performance.",
+        "recommended_action": "Review balanced accuracy, per-class recall and majority-class baseline results."
+      },
+      {
+        "rule_id": "COVERAGE_002",
+        "category": "group_coverage",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "min_groups_per_class",
+            "value": 60
+          }
+        ],
+        "interpretation": "Necessary group coverage is present, but this alone does not guarantee feasible splits.",
+        "recommended_action": "Verify class coverage and zero group overlap in every deployed evaluation partition."
+      },
+      {
+        "rule_id": "OVERLAP_001",
+        "category": "group_overlap",
+        "level": "warning",
+        "evidence": [
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "seeds_with_overlap",
+            "value": 5
+          },
+          {
+            "name": "min_overlapping_groups",
+            "value": 53
+          },
+          {
+            "name": "max_overlapping_groups",
+            "value": 55
+          }
+        ],
+        "interpretation": "Random-row evaluation shares groups between training and testing, which is misaligned with the unseen-group objective.",
+        "recommended_action": "Use explicitly group-separated validation and verify zero overlap rather than relying on chance."
+      },
+      {
+        "rule_id": "SENSITIVITY_001",
+        "category": "split_sensitivity",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "mean_random_row",
+            "value": 0.7925925925925926
+          },
+          {
+            "name": "mean_group_separated",
+            "value": 0.8092592592592592
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": -1.6666666666666607
+          },
+          {
+            "name": "evaluated_pairs",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 2
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 0
+          }
+        ],
+        "interpretation": "Observed performance depends on the evaluation protocol. Positive or negative gaps are possible. Different test populations limit interpretation.",
+        "recommended_action": "Review signed gaps and seed variability. Use deployment-aligned performance rather than choosing a model solely by its gap."
+      },
+      {
+        "rule_id": "SENSITIVITY_001",
+        "category": "split_sensitivity",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "mean_random_row",
+            "value": 0.7925925925925926
+          },
+          {
+            "name": "mean_group_separated",
+            "value": 0.8092592592592592
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": -1.6666666666666607
+          },
+          {
+            "name": "evaluated_pairs",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 2
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 0
+          }
+        ],
+        "interpretation": "Observed performance depends on the evaluation protocol. Positive or negative gaps are possible. Different test populations limit interpretation.",
+        "recommended_action": "Review signed gaps and seed variability. Use deployment-aligned performance rather than choosing a model solely by its gap."
+      },
+      {
+        "rule_id": "SENSITIVITY_001",
+        "category": "split_sensitivity",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "mean_random_row",
+            "value": 0.725925925925926
+          },
+          {
+            "name": "mean_group_separated",
+            "value": 0.7296296296296296
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": -0.37037037037036535
+          },
+          {
+            "name": "evaluated_pairs",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 2
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 0
+          }
+        ],
+        "interpretation": "Observed performance depends on the evaluation protocol. Positive or negative gaps are possible. Different test populations limit interpretation.",
+        "recommended_action": "Review signed gaps and seed variability. Use deployment-aligned performance rather than choosing a model solely by its gap."
+      },
+      {
+        "rule_id": "SENSITIVITY_001",
+        "category": "split_sensitivity",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "mean_random_row",
+            "value": 0.725925925925926
+          },
+          {
+            "name": "mean_group_separated",
+            "value": 0.7296296296296296
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": -0.37037037037036535
+          },
+          {
+            "name": "evaluated_pairs",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 2
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 0
+          }
+        ],
+        "interpretation": "Observed performance depends on the evaluation protocol. Positive or negative gaps are possible. Different test populations limit interpretation.",
+        "recommended_action": "Review signed gaps and seed variability. Use deployment-aligned performance rather than choosing a model solely by its gap."
+      },
+      {
+        "rule_id": "RANKING_001",
+        "category": "ranking_stability",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "family",
+            "value": "regular"
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "pairwise_comparisons",
+            "value": 5
+          },
+          {
+            "name": "strict_reversals",
+            "value": 0
+          },
+          {
+            "name": "tie_transitions",
+            "value": 0
+          },
+          {
+            "name": "disjoint_top_sets",
+            "value": 0
+          },
+          {
+            "name": "first_protocol",
+            "value": "stratified_random_row"
+          },
+          {
+            "name": "second_protocol",
+            "value": "group_separated"
+          },
+          {
+            "name": "first_mean_top",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "second_mean_top",
+            "value": "logistic_regression"
+          }
+        ],
+        "interpretation": "No strict ranking reversals or tie transitions were observed in the examined comparisons. This does not guarantee future stability.",
+        "recommended_action": "Review deployment-aligned model performance and seed-wise rankings alongside mean scores. Do not infer statistical superiority from descriptive reversal frequencies."
+      },
+      {
+        "rule_id": "RANKING_001",
+        "category": "ranking_stability",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "family",
+            "value": "regular"
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "pairwise_comparisons",
+            "value": 5
+          },
+          {
+            "name": "strict_reversals",
+            "value": 0
+          },
+          {
+            "name": "tie_transitions",
+            "value": 0
+          },
+          {
+            "name": "disjoint_top_sets",
+            "value": 0
+          },
+          {
+            "name": "first_protocol",
+            "value": "stratified_random_row"
+          },
+          {
+            "name": "second_protocol",
+            "value": "group_separated"
+          },
+          {
+            "name": "first_mean_top",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "second_mean_top",
+            "value": "logistic_regression"
+          }
+        ],
+        "interpretation": "No strict ranking reversals or tie transitions were observed in the examined comparisons. This does not guarantee future stability.",
+        "recommended_action": "Review deployment-aligned model performance and seed-wise rankings alongside mean scores. Do not infer statistical superiority from descriptive reversal frequencies."
+      },
+      {
+        "rule_id": "PROVENANCE_001",
+        "category": "provenance",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "caller_confirmed",
+            "value": true
+          },
+          {
+            "name": "cryptographic_identity_verified",
+            "value": false
+          }
+        ],
+        "interpretation": "The caller confirmed common dataset provenance.",
+        "recommended_action": "Preserve dataset fingerprints and experiment configuration records. Structural consistency and caller confirmation do not independently prove identical training feature values."
+      },
+      {
+        "rule_id": "MATCHED_001",
+        "category": "matched_evaluation",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "mean_clean",
+            "value": 0.8148148148148148
+          },
+          {
+            "name": "mean_overlap",
+            "value": 0.8148148148148148
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": 0.0
+          },
+          {
+            "name": "gap_sd_pp",
+            "value": 3.0987408390150963
+          },
+          {
+            "name": "min_gap_pp",
+            "value": -3.703703703703709
+          },
+          {
+            "name": "max_gap_pp",
+            "value": 5.555555555555558
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 1
+          },
+          {
+            "name": "negative_gaps",
+            "value": 2
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 2
+          }
+        ],
+        "interpretation": "The matched comparison controls test rows, training size and training class composition. Residual training composition differences remain, so the result is not causal evidence.",
+        "recommended_action": "Review clean and overlapping performance together and seek independent validation."
+      },
+      {
+        "rule_id": "MATCHED_001",
+        "category": "matched_evaluation",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "mean_clean",
+            "value": 0.8100669944090997
+          },
+          {
+            "name": "mean_overlap",
+            "value": 0.8099479467900521
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": -0.011904761904764171
+          },
+          {
+            "name": "gap_sd_pp",
+            "value": 3.1216840610125005
+          },
+          {
+            "name": "min_gap_pp",
+            "value": -3.8461538461538547
+          },
+          {
+            "name": "max_gap_pp",
+            "value": 5.6318681318681225
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 1
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 1
+          }
+        ],
+        "interpretation": "The matched comparison controls test rows, training size and training class composition. Residual training composition differences remain, so the result is not causal evidence.",
+        "recommended_action": "Review clean and overlapping performance together and seek independent validation."
+      },
+      {
+        "rule_id": "MATCHED_001",
+        "category": "matched_evaluation",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "mean_clean",
+            "value": 0.7222222222222222
+          },
+          {
+            "name": "mean_overlap",
+            "value": 0.7296296296296296
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": 0.7407407407407418
+          },
+          {
+            "name": "gap_sd_pp",
+            "value": 5.925925925925929
+          },
+          {
+            "name": "min_gap_pp",
+            "value": -3.703703703703709
+          },
+          {
+            "name": "max_gap_pp",
+            "value": 11.111111111111116
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 2
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 0
+          }
+        ],
+        "interpretation": "The matched comparison controls test rows, training size and training class composition. Residual training composition differences remain, so the result is not causal evidence.",
+        "recommended_action": "Review clean and overlapping performance together and seek independent validation."
+      },
+      {
+        "rule_id": "MATCHED_001",
+        "category": "matched_evaluation",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "mean_clean",
+            "value": 0.7265114709851552
+          },
+          {
+            "name": "mean_overlap",
+            "value": 0.7353850973587815
+          },
+          {
+            "name": "mean_gap_pp",
+            "value": 0.8873626373626387
+          },
+          {
+            "name": "gap_sd_pp",
+            "value": 5.855423638988896
+          },
+          {
+            "name": "min_gap_pp",
+            "value": -3.749999999999998
+          },
+          {
+            "name": "max_gap_pp",
+            "value": 11.538461538461542
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "positive_gaps",
+            "value": 2
+          },
+          {
+            "name": "negative_gaps",
+            "value": 3
+          },
+          {
+            "name": "numerical_zero_gaps",
+            "value": 0
+          }
+        ],
+        "interpretation": "The matched comparison controls test rows, training size and training class composition. Residual training composition differences remain, so the result is not causal evidence.",
+        "recommended_action": "Review clean and overlapping performance together and seek independent validation."
+      },
+      {
+        "rule_id": "RANKING_001",
+        "category": "ranking_stability",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "family",
+            "value": "matched"
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "pairwise_comparisons",
+            "value": 5
+          },
+          {
+            "name": "strict_reversals",
+            "value": 0
+          },
+          {
+            "name": "tie_transitions",
+            "value": 1
+          },
+          {
+            "name": "disjoint_top_sets",
+            "value": 0
+          },
+          {
+            "name": "first_protocol",
+            "value": "clean"
+          },
+          {
+            "name": "second_protocol",
+            "value": "overlap"
+          },
+          {
+            "name": "first_mean_top",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "second_mean_top",
+            "value": "logistic_regression"
+          }
+        ],
+        "interpretation": "Model ordering changed across evaluation protocols for some observed comparisons.",
+        "recommended_action": "Review deployment-aligned model performance and seed-wise rankings alongside mean scores. Do not infer statistical superiority from descriptive reversal frequencies."
+      },
+      {
+        "rule_id": "RANKING_001",
+        "category": "ranking_stability",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "family",
+            "value": "matched"
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "evaluated_seeds",
+            "value": 5
+          },
+          {
+            "name": "pairwise_comparisons",
+            "value": 5
+          },
+          {
+            "name": "strict_reversals",
+            "value": 0
+          },
+          {
+            "name": "tie_transitions",
+            "value": 0
+          },
+          {
+            "name": "disjoint_top_sets",
+            "value": 0
+          },
+          {
+            "name": "first_protocol",
+            "value": "clean"
+          },
+          {
+            "name": "second_protocol",
+            "value": "overlap"
+          },
+          {
+            "name": "first_mean_top",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "second_mean_top",
+            "value": "logistic_regression"
+          }
+        ],
+        "interpretation": "No strict ranking reversals or tie transitions were observed in the examined comparisons. This does not guarantee future stability.",
+        "recommended_action": "Review deployment-aligned model performance and seed-wise rankings alongside mean scores. Do not infer statistical superiority from descriptive reversal frequencies."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 42
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 0.0
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -5.555555555555555
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 5.555555555555555
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 42
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -0.4166666666666652
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -6.275862068965518
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 5.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 42
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.703703703703698
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -11.11111111111111
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 3.7037037037037037
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 42
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -2.500000000000002
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -10.416666666666666
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 4.2939102785650025
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 123
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 5.555555555555558
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": 0.0
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 11.11111111111111
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 123
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 5.6318681318681225
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": 0.0
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 12.5
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 123
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 11.111111111111116
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": 1.8518518518518519
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 20.37037037037037
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 123
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 11.538461538461542
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": 1.0504540274767333
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 23.59352453102453
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 202
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 0.0
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -5.555555555555555
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 5.555555555555555
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 202
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 0.0
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -4.411764705882353
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 5.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 202
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.703703703703709
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -14.814814814814815
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 7.407407407407407
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 202
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.749999999999998
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -14.293154761904749
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 7.237926547137068
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 340
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.703703703703709
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -9.25925925925926
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 0.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 340
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.8461538461538547
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -9.615384615384617
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 0.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 340
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.703703703703709
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -16.666666666666668
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 9.25925925925926
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 340
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -3.7087912087912067
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 16
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -16.666666666666664
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 9.166810344827587
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 512
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -1.851851851851849
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -5.555555555555555
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 0.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "logistic_regression"
+          },
+          {
+            "name": "seed",
+            "value": 512
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": -1.4285714285714235
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -4.6875
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 0.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 512
+          },
+          {
+            "name": "metric",
+            "value": "accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 3.703703703703709
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -3.7037037037037037
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 12.962962962962964
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "UNCERTAINTY_001",
+        "category": "conditional_uncertainty",
+        "level": "review",
+        "evidence": [
+          {
+            "name": "model",
+            "value": "knn"
+          },
+          {
+            "name": "seed",
+            "value": 512
+          },
+          {
+            "name": "metric",
+            "value": "balanced_accuracy"
+          },
+          {
+            "name": "interpretation",
+            "value": "inconclusive_limited_support"
+          },
+          {
+            "name": "observed_gap_pp",
+            "value": 2.857142857142858
+          },
+          {
+            "name": "test_groups",
+            "value": 18
+          },
+          {
+            "name": "min_groups_per_class",
+            "value": 15
+          },
+          {
+            "name": "valid_bootstrap_draws",
+            "value": 2000
+          },
+          {
+            "name": "confidence_level",
+            "value": 0.95
+          },
+          {
+            "name": "ci_lower_pp",
+            "value": -2.941176470588235
+          },
+          {
+            "name": "ci_upper_pp",
+            "value": 10.0
+          },
+          {
+            "name": "upstream_warnings",
+            "value": "limited_test_group_support"
+          }
+        ],
+        "interpretation": "The conditional gap direction remains inconclusive under upstream uncertainty rules.",
+        "recommended_action": "Review independent-group support, confidence intervals and warnings. Obtain further independent validation when needed. This interval does not establish pairwise model superiority or account for all retraining uncertainty."
+      },
+      {
+        "rule_id": "LIMITATION_001",
+        "category": "limitations",
+        "level": "information",
+        "evidence": [
+          {
+            "name": "production_certification",
+            "value": false
+          },
+          {
+            "name": "universal_model_selection",
+            "value": false
+          }
+        ],
+        "interpretation": "These recommendations describe available evidence for the supported evaluation objective. They do not certify production readiness.",
+        "recommended_action": "Conduct independent deployment-relevant testing and review operational and domain requirements."
+      }
+    ],
+    "additional_model_fits": 0,
+    "additional_predictions": 0,
+    "additional_bootstrap_draws": 0
+  }
+}

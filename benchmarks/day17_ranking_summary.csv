@@ -1,0 +1,9 @@
+dataset,family,metric,n_seeds,model_a,model_b,first_protocol,second_protocol,first_mean_a,first_mean_b,second_mean_a,second_mean_b,first_mean_top,second_mean_top,strict_reversals,reversal_fraction,tie_transitions,unchanged_top_sets,partial_top_set_changes,disjoint_top_sets
+UCI HAR,regular,accuracy,5,logistic_regression,knn,stratified_random_row,group_separated,0.9831715210355988,0.9625889967637541,0.9493803742518289,0.8802942794836077,logistic_regression,logistic_regression,0,0.0,0,5,0,0
+UCI HAR,regular,balanced_accuracy,5,logistic_regression,knn,stratified_random_row,group_separated,0.9840409423431804,0.9636426786932392,0.9482391765011661,0.8775996940928705,logistic_regression,logistic_regression,0,0.0,0,5,0,0
+Parkinsons,regular,accuracy,5,logistic_regression,knn,stratified_random_row,group_separated,0.8202643171806168,0.8537444933920705,0.7751111111111111,0.7813333333333333,knn,knn,2,0.4,1,2,1,2
+Parkinsons,regular,balanced_accuracy,5,logistic_regression,knn,stratified_random_row,group_separated,0.7535911038563559,0.7500306059987757,0.6929197994987468,0.6460839598997493,logistic_regression,logistic_regression,2,0.4,0,3,0,2
+UCI HAR,matched,accuracy,5,logistic_regression,knn,clean,overlap,0.9500988179869673,0.8785613037416964,0.9809510076430337,0.9498436744055967,logistic_regression,logistic_regression,0,0.0,0,5,0,0
+UCI HAR,matched,balanced_accuracy,5,logistic_regression,knn,clean,overlap,0.948722735724183,0.8750316964844835,0.9818921814985293,0.9505569576062861,logistic_regression,logistic_regression,0,0.0,0,5,0,0
+Parkinsons,matched,accuracy,5,logistic_regression,knn,clean,overlap,0.7821428571428571,0.7928571428571429,0.8196428571428571,0.8464285714285713,knn,knn,3,0.6,0,2,0,3
+Parkinsons,matched,balanced_accuracy,5,logistic_regression,knn,clean,overlap,0.6918801414707068,0.6621080502213484,0.750219265368859,0.7253722554387789,logistic_regression,logistic_regression,0,0.0,1,4,1,0

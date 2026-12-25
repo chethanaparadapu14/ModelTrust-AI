@@ -1,0 +1,51 @@
+{
+  "python": "3.12.3",
+  "dependencies": {
+    "modeltrust-ai": "0.1.0.dev0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "configuration": {
+    "models": [
+      "logistic_regression",
+      "knn"
+    ],
+    "seeds": [
+      42,
+      123,
+      202,
+      340,
+      512
+    ],
+    "test_size": 0.3,
+    "n_candidates": 100
+  },
+  "fixed_test_fraction": 0.5,
+  "tolerance": 1e-10,
+  "model_fits": 120,
+  "aggregate_records": 32,
+  "verification": {
+    "day14_sensitivity_summary.csv": {
+      "records": 8,
+      "fields_compared": 136,
+      "maximum_absolute_difference": 0.0
+    },
+    "day15_matched_summary.csv": {
+      "records": 8,
+      "fields_compared": 104,
+      "maximum_absolute_difference": 0.0
+    },
+    "day17_ranking_summary.csv": {
+      "records": 8,
+      "fields_compared": 160,
+      "maximum_absolute_difference": 0.0
+    },
+    "day23_emg_benchmark_summary.csv": {
+      "records": 8,
+      "fields_compared": 64,
+      "maximum_absolute_difference": 0.0
+    }
+  }
+}
