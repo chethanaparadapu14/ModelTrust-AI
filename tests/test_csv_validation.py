@@ -11,7 +11,7 @@ from modeltrust.validation import (
 
 def load_csv(tmp_path, content):
     path = tmp_path / "dataset.csv"
-    path.write_text(content, encoding="utf-8")
+    path.write_text(content, encoding="utf-8", newline="")
 
     return validate_dataset(
         path,
