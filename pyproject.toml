@@ -16,6 +16,12 @@ dependencies = [
     "scikit-learn>=1.5",
 ]
 
+[project.urls]
+Homepage = "https://github.com/chethanaparadapu14/ModelTrust-AI"
+Repository = "https://github.com/chethanaparadapu14/ModelTrust-AI"
+Documentation = "https://github.com/chethanaparadapu14/ModelTrust-AI/tree/main/docs"
+Issues = "https://github.com/chethanaparadapu14/ModelTrust-AI/issues"
+
 [project.scripts]
 modeltrust = "modeltrust.cli:main"
 

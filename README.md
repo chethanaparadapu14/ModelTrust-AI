@@ -49,7 +49,11 @@ A locally built wheel can also be installed using:
 python -m pip install ./dist/modeltrust_ai-0.1.0.dev0-py3-none-any.whl
 ```
 
-This project has not yet been published to PyPI.
+Once the development prerelease is available on PyPI, install it with:
+
+    python -m pip install modeltrust-ai==0.1.0.dev0
+
+This is experimental software.
 
 ## Quick start with synthetic data
 
@@ -185,8 +189,8 @@ Remote GitHub Actions testing passed all six selected
 compatibility configurations across Ubuntu, native
 Windows and macOS.
 
-Independent usability testing and public release
-readiness remain pending.
+Independent usability testing and broader product
+validation remain pending.
 
 See [Compatibility Results](docs/compatibility_results.md)
 and [Benchmark Summaries](benchmarks/README.md).
