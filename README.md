@@ -49,7 +49,7 @@ A locally built wheel can also be installed using:
 python -m pip install ./dist/modeltrust_ai-0.1.0.dev0-py3-none-any.whl
 ```
 
-Once the development prerelease is available on PyPI, install it with:
+The development prerelease is available on [PyPI](https://pypi.org/project/modeltrust-ai/0.1.0.dev0/). Install it with:
 
     python -m pip install modeltrust-ai==0.1.0.dev0
 
