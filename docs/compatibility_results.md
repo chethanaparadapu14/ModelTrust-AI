@@ -48,9 +48,36 @@ reproduced in an isolated local environment.
 
 ## Limitations
 
-Actual remote GitHub Actions execution is pending.
+## Remote compatibility verification - Day 29
 
-Native Windows and macOS compatibility are unverified.
+GitHub Actions run 51750000514 completed successfully
+on commit `7e4efb5` in 1 minute 57 seconds.
+
+| Platform | Python | Dependencies | Result |
+|---|---|---|---|
+| Ubuntu | 3.12 | Minimum | Passed |
+| Ubuntu | 3.12 | Current | Passed |
+| Ubuntu | 3.13 | Current | Passed |
+| Ubuntu | 3.14 | Current | Passed |
+| Windows | 3.12 | Current | Passed |
+| macOS | 3.12 | Current | Passed |
+
+All six compatibility jobs completed successfully.
+
+The Windows regression log confirmed 1071 passed in
+33.17 seconds, with no failed or skipped tests.
+
+The initial remote run identified a platform-specific
+newline conversion issue in a CSV test fixture.
+The fixture was corrected to preserve exact newlines.
+No runtime evaluation modules were modified.
+
+Individual test counts for the other five remote jobs
+have not been separately recorded.
+
+These results apply to the tested configurations only.
+
+## Remaining limitations
 
 Successful tests on the selected dependency versions
 do not guarantee compatibility with every possible

@@ -181,8 +181,12 @@ data and three real-world benchmark datasets.
 The selected Python 3.12, 3.13 and 3.14 configurations
 passed 1071 automated tests under Ubuntu WSL.
 
-Independent usability testing, native Windows and macOS
-compatibility, and remote CI verification remain pending.
+Remote GitHub Actions testing passed all six selected
+compatibility configurations across Ubuntu, native
+Windows and macOS.
+
+Independent usability testing and public release
+readiness remain pending.
 
 See [Compatibility Results](docs/compatibility_results.md)
 and [Benchmark Summaries](benchmarks/README.md).
