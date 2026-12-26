@@ -239,6 +239,8 @@ Independent external usability testing remains pending.
 
 ## Public demonstration
 
+[**Visit the live ModelTrust AI demonstration**](https://chethanaparadapu14.github.io/ModelTrust-AI/)
+
 Open `demo/index.html` locally in a web browser to view the product demonstration.
 
 - [Demonstration source](demo/index.html)
