@@ -195,6 +195,24 @@ validation remain pending.
 See [Compatibility Results](docs/compatibility_results.md)
 and [Benchmark Summaries](benchmarks/README.md).
 
+## Interactive dashboard
+
+ModelTrust AI also provides an experimental local web
+dashboard for interactive reliability evaluation.
+
+Features include CSV upload, evaluation configuration,
+performance charts, conditional uncertainty, model
+rankings, actionable findings, and HTML/JSON exports.
+
+The dashboard uses the published ModelTrust AI Python
+library as its evaluation engine.
+
+See the [dashboard installation guide](dashboard/README.md)
+for setup and usage instructions.
+
+The dashboard is intended for local use and has not
+been approved for public server deployment.
+
 ## License
 
 ModelTrust AI software is licensed under the MIT License.
